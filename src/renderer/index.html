@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;"
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghost Browser</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="window-brand">
+      <span class="logo">GV</span>
+      <span class="brand-text">Private Browser</span>
+    </div>
+
+    <nav class="nav-buttons" aria-label="Controlli browser">
+      <button id="backBtn" title="Indietro">←</button>
+      <button id="forwardBtn" title="Avanti">→</button>
+      <button id="reloadBtn" title="Ricarica">⟳</button>
+      <button id="stopBtn" title="Ferma">×</button>
+      <button id="homeBtn" title="Home">⌂</button>
+    </nav>
+
+    <form id="addressForm" class="address-form">
+      <span id="securityIcon" class="security-icon" title="Stato connessione">○</span>
+      <input
+        id="addressInput"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Cerca o inserisci un URL"
+      />
+      <button id="goBtn" type="submit">Vai</button>
+    </form>
+
+    <div class="privacy-box" title="Richieste bloccate">
+      <span>🛡</span>
+      <strong id="blockedCount">0</strong>
+    </div>
+
+    <button id="clearBtn" class="clear-btn" title="Cancella dati sessione">Pulisci</button>
+  </header>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

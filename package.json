@@ -1,0 +1,38 @@
+{
+  "name": "ghostbrowser",
+  "version": "0.1.0",
+  "description": "Minimal fast private browser built with Electron.",
+  "main": "src/main.js",
+  "author": "Gabriele Viola",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "it.gabrieleviola.ghostbrowser",
+    "productName": "Ghost Browser",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

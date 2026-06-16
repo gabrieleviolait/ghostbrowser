@@ -1,0 +1,201 @@
+:root {
+  --bg: #0b1020;
+  --panel: #10172a;
+  --panel-2: #151f38;
+  --text: #edf4ff;
+  --muted: #91a4c7;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #68e1fd;
+  --danger: #ff6b6b;
+  --ok: #7cf3b4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.toolbar {
+  height: 64px;
+  display: grid;
+  grid-template-columns: auto auto minmax(220px, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background:
+    linear-gradient(135deg, rgba(104, 225, 253, 0.08), transparent 35%),
+    var(--panel);
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+
+.window-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 165px;
+}
+
+.logo {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #68e1fd, #8f7cff);
+  color: #06101f;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.brand-text {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+button {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+button:hover {
+  border-color: rgba(104, 225, 253, 0.45);
+  background: #1a2849;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nav-buttons button {
+  width: 38px;
+}
+
+.address-form {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  height: 42px;
+  padding: 0 5px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #07101f;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.security-icon {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.security-icon.secure {
+  color: var(--ok);
+}
+
+.security-icon.insecure {
+  color: var(--danger);
+}
+
+#addressInput {
+  width: 100%;
+  height: 36px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+}
+
+#addressInput::placeholder {
+  color: rgba(145, 164, 199, 0.75);
+}
+
+#goBtn {
+  height: 32px;
+  min-width: 52px;
+  border-radius: 11px;
+  background: rgba(104, 225, 253, 0.13);
+}
+
+.privacy-box {
+  display: flex;
+  height: 38px;
+  min-width: 70px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #07101f;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.privacy-box strong {
+  color: var(--text);
+}
+
+.clear-btn {
+  padding: 0 13px;
+  font-size: 13px;
+}
+
+.toast {
+  position: fixed;
+  top: 78px;
+  right: 16px;
+  z-index: 9999;
+  max-width: 420px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(11, 16, 32, 0.95);
+  color: var(--text);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+}
+
+@media (max-width: 920px) {
+  .toolbar {
+    grid-template-columns: auto auto minmax(180px, 1fr) auto;
+  }
+
+  .window-brand {
+    min-width: auto;
+  }
+
+  .brand-text,
+  .clear-btn {
+    display: none;
+  }
+}
