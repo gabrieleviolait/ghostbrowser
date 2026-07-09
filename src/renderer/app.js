@@ -14,6 +14,14 @@ const toast = document.getElementById("toast");
 
 let lastState = null;
 let toastTimer = null;
+let currentFullUrl = "";
+
+function formatUrl(url) {
+  if (!url) return "";
+  if (url.startsWith("https://")) return url.substring(8);
+  if (url.startsWith("http://")) return url.substring(7);
+  return url;
+}
 
 function showToast(message) {
   toast.textContent = message;
@@ -28,11 +36,12 @@ function showToast(message) {
 
 function updateState(state) {
   lastState = state;
+  currentFullUrl = state.url || "";
 
   document.title = state.title || "Ghost Browser";
 
   if (document.activeElement !== addressInput) {
-    addressInput.value = state.url || "";
+    addressInput.value = formatUrl(currentFullUrl);
   }
 
   backBtn.disabled = !state.canGoBack;
@@ -73,7 +82,21 @@ addressForm.addEventListener("submit", (event) => {
   const value = addressInput.value.trim();
   if (!value) return;
 
+  addressInput.blur();
   safeAction(() => window.ghostBrowser.navigate(value));
+});
+
+addressInput.addEventListener("focus", () => {
+  if (currentFullUrl) {
+    addressInput.value = currentFullUrl;
+  }
+  addressInput.select();
+});
+
+addressInput.addEventListener("blur", () => {
+  if (document.activeElement !== addressInput) {
+    addressInput.value = formatUrl(currentFullUrl);
+  }
 });
 
 backBtn.addEventListener("click", () => {
@@ -122,7 +145,7 @@ document.addEventListener("keydown", (event) => {
 
   if (event.key === "Escape" && lastState?.loading) {
     event.preventDefault();
-    safeAction(() => window.gvBrowser.stop());
+    safeAction(() => window.ghostBrowser.stop());
     return;
   }
 

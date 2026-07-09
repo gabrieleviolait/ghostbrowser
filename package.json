@@ -6,6 +6,7 @@
   "author": "Gabriele Viola",
   "license": "MIT",
   "private": true,
+  "repository": "gabrieleviolait/ghostbrowser",
   "scripts": {
     "start": "electron .",
     "pack": "electron-builder --dir",
